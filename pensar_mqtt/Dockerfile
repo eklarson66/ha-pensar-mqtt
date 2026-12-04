@@ -7,8 +7,7 @@ LABEL io.hass.version="${BUILD_VERSION}" \
       io.hass.arch="${BUILD_ARCH}"
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && adduser -D -H appuser
+RUN pip install --no-cache-dir -r requirements.txt
 COPY bridge.py run.sh ./
-RUN chmod 755 /app/run.sh && chown -R appuser:appuser /app
-USER appuser
+RUN chmod 755 /app/run.sh
 CMD ["/app/run.sh"]
