@@ -1,0 +1,47 @@
+name: Pensar Model 300 MQTT Bridge
+version: 0.1.0
+slug: pensar_mqtt
+description: Poll a Pensar Model 300 energy monitor and publish readings through MQTT Discovery
+url: https://github.com/eklarson66/ha-pensar-mqtt
+image: ghcr.io/eklarson66/ha-pensar-mqtt-{arch}
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+host_network: true
+options:
+  pensar_host: ""
+  pensar_port: 1998
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  mqtt_prefix: pensar/model300
+  device_id: pensar_model300_default
+  device_name: Pensar Model 300
+  poll_interval: 1
+  pair_window_seconds: 2.0
+  burst_idle_seconds: 0.4
+  home_smooth_seconds: 15
+  sync_diagnostics: true
+  sync_skip_log_interval: 30
+  log_level: INFO
+schema:
+  pensar_host: str
+  pensar_port: port
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: password?
+  mqtt_prefix: str
+  device_id: str
+  device_name: str
+  poll_interval: float(1,60)
+  pair_window_seconds: float(0.1,10)
+  burst_idle_seconds: float(0.05,5)
+  home_smooth_seconds: float(1,300)
+  sync_diagnostics: bool
+  sync_skip_log_interval: int(1,3600)
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
