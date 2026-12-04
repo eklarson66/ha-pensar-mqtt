@@ -1,5 +1,5 @@
 name: Pensar Model 300 MQTT Bridge
-version: 0.1.0
+version: "0.1.0"
 slug: pensar_mqtt
 description: Poll a Pensar Model 300 energy monitor and publish readings through MQTT Discovery
 url: https://github.com/eklarson66/ha-pensar-mqtt
